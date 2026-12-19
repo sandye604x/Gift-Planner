@@ -1,0 +1,10 @@
+import { build } from 'esbuild';
+import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+const output = 'dist';
+await rm(output, { recursive: true, force: true });
+await mkdir(`${output}/assets`, { recursive: true });
+await build({entryPoints:['src/main.jsx'],outdir:`${output}/assets`,bundle:true,format:'esm',target:'es2022',minify:true,loader:{'.jsx':'jsx'}});
+await cp('public/images',`${output}/images`,{recursive:true});
+const index=(await readFile('index.html','utf8')).replace('<script type="module" src="/src/main.jsx"></script>','<link rel="stylesheet" href="./assets/main.css"/><script type="module" src="./assets/main.js"></script>');
+await writeFile(`${output}/index.html`,index);
+console.log('Holiday Gift Planner built to dist/');
