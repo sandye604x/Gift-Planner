@@ -1,4 +1,4 @@
-import heroImage from "../assets/designer.png";
+import heroImage from "../assets/Designer.png";
 import OccasionSelector from "./OccasionSelector";
 
 function Dashboard({ occasion, setOccasion, people, gifts }) {
