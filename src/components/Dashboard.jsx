@@ -122,7 +122,7 @@ function Dashboard({ occasion, setOccasion, people, gifts }) {
       </div>
 
      <section className="recipient-overview">
-  <h2>Recipient Overview</h2>
+  <h2>Gift List Overview</h2>
 
   <div className="table-responsive">
     <table className="recipient-table">
