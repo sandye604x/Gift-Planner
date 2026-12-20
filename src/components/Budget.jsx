@@ -1,4 +1,24 @@
+import { useState } from "react";
+
 function Budget({ budget, setBudget, gifts }) {
+  const [isEditing, setIsEditing]= useState(false);
+  const [draftBudget, setDraftBudget]= useState(String(budget));
+
+  function saveBudget() {
+    if(draftBudget.trim() === "") return;
+
+    const amount = Number(draftBudget);
+
+    if(!Number.isFinite(amount) || amount <0) return;
+      setBudget(amount);
+      setIsEditing(false);
+  }
+
+  function editBudget(){
+    setDraftBudget(String(budget));
+    setIsEditing(true);
+  }
+
   const totalBudget = Number(budget) || 0;
 
   const amountSpent = gifts
@@ -15,21 +35,41 @@ function Budget({ budget, setBudget, gifts }) {
         <label htmlFor="totalBudget" className="form-label">
           Set Your Budget (£)
         </label>
-
+      
+      <div className="settingBudget">
         <input
           type="number"
           id="totalBudget"
           className="form-control"
           min="0"
           step="0.01"
-          value={budget}
+          value={isEditing ? draftBudget: budget}
+          disabled={!isEditing}
           onChange={(event) => {
-            const value = event.target.value;
-            setBudget(value === "" ? "" : Math.max(0, Number(value)));
-          }}
+            setDraftBudget(event.target.value)
+            }}
         />
-      </div>
-
+         <div className="mt-2">
+           {isEditing ? (
+              <button
+               type="button"
+               className="btn btn-success btn-sm"
+               onClick={saveBudget}
+              >
+              ✓ Save Budget
+              </button>
+            ) : (
+        <button
+        type="button"
+        className="btn btn-outline-success btn-sm"
+        onClick={editBudget}
+      >
+        ✎ Edit Budget
+      </button>
+    )}
+  </div>
+</div>
+</div>
       <div className="budget-cards">
         <div className="budget-summary-card">
           <span>Total Budget</span>

@@ -132,7 +132,7 @@ function Dashboard({ occasion, setOccasion, people, gifts }) {
           <th>Gifts</th>
           <th>Estimated Total</th>
           <th>Spent</th>
-          <th>Progress</th>
+          <th>Purchased</th>
         </tr>
       </thead>
 

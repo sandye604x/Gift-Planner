@@ -199,6 +199,12 @@
   display:block;
 }
 
+.settingBudget {
+  display:flex;
+  flex-direction:row;
+  gap:10px;
+}
+
 .budget h2 {
   margin-bottom: 25px;
 }
