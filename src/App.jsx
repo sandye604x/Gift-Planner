@@ -14,7 +14,14 @@ function App() {
   return localStorage.getItem("giftPlannerOccasion") || "Christmas";
  });
  
- const [budget, setBudget] = useState(0);
+ const [budget, setBudget] = useState(() => {
+  const savedBudget = localStorage.getItem("giftPlannerBudget");
+  return savedBudget !== null ? Number(savedBudget) : 0;
+});
+
+useEffect(() => {
+  localStorage.setItem("giftPlannerBudget", String(budget));
+}, [budget]);
 
  const [eventDates, setEventDates] = useState(() => {
   try {

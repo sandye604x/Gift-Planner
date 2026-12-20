@@ -194,6 +194,11 @@
   padding: 30px;
 }
 
+.budget .form-label{
+  text-align:left;
+  display:block;
+}
+
 .budget h2 {
   margin-bottom: 25px;
 }
@@ -374,6 +379,7 @@
   color: #173D32;
   font-weight: 600;
   margin-bottom: 10px;
+  text-align:left;
 }
 
 .event-date-section input {

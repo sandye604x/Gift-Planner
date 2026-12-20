@@ -41,7 +41,7 @@ function GiftList({ people, gifts, setGifts }) {
 
   return (
     <section className="gift-list mt-4">
-      <h2>My Gifts</h2>
+      <h2>🎁Add Gifts</h2>
 
       <form onSubmit={addGift}>
         <select

@@ -5,14 +5,14 @@ import Budget from "./Budget";
 function GiftListsPage({ people, setPeople, gifts, setGifts, budget, setBudget, eventDate, setEventDate }) {
   return (
     <section className="gift-lists-page">
-      <h1>My Gift Lists</h1>
+      <h1>Gift Lists</h1>
 
       <p>
         Thoughtful gifts, beautifully organised.
       </p>
 
       <div className="event-date-section">
-  <label htmlFor="eventDate ">Date of Celebration</label>
+  <label htmlFor="eventDate">Date of Celebration</label>
   <input
     type="date"
     id="eventDate"

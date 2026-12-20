@@ -9,7 +9,7 @@ function Budget({ budget, setBudget, gifts }) {
 
   return (
     <section className="budget">
-      <h2>Your Gift Budget</h2>
+      <h2>💰 Gift Budget</h2>
 
       <div className="mb-4">
         <label htmlFor="totalBudget" className="form-label">
